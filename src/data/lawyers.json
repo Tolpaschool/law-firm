@@ -1,0 +1,17 @@
+[
+  {
+    "id": "lawyer-1",
+    "name": { "ar": "أ. خالد العتيبي", "en": "Khaled Al-Otaibi" },
+    "specialty": { "ar": "قضايا تجارية وعقود", "en": "Commercial & contracts" }
+  },
+  {
+    "id": "lawyer-2",
+    "name": { "ar": "أ. سارة الحربي", "en": "Sara Al-Harbi" },
+    "specialty": { "ar": "الأحوال الشخصية", "en": "Personal status" }
+  },
+  {
+    "id": "lawyer-3",
+    "name": { "ar": "أ. عمر الشهري", "en": "Omar Al-Shehri" },
+    "specialty": { "ar": "قضايا عمالية وعقارية", "en": "Labor & real estate" }
+  }
+]

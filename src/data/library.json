@@ -1,0 +1,138 @@
+[
+  {
+    "id": "law-1",
+    "category": "laws",
+    "year": 2024,
+    "title": {
+      "ar": "ملخص حقوق وواجبات العامل وصاحب العمل",
+      "en": "Summary of Employee and Employer Rights and Duties"
+    },
+    "summary": {
+      "ar": "نظرة مبسّطة على أبرز الحقوق والالتزامات المتبادلة في علاقة العمل.",
+      "en": "A simplified look at the main mutual rights and obligations in an employment relationship."
+    },
+    "content": {
+      "ar": "هذا نص تجريبي. تقوم علاقة العمل على عقد مكتوب يحدد الأجر ومدة العمل والإجازات. يلتزم صاحب العمل بدفع الأجر في موعده، ويلتزم العامل بأداء عمله بأمانة وإتقان.",
+      "en": "This is sample text. An employment relationship rests on a written contract that sets pay, working hours and leave. The employer must pay wages on time, and the employee must perform the work honestly and diligently."
+    }
+  },
+  {
+    "id": "law-2",
+    "category": "laws",
+    "year": 2023,
+    "title": {
+      "ar": "أبرز أحكام الإيجار العقاري",
+      "en": "Key Provisions of Real Estate Leasing"
+    },
+    "summary": {
+      "ar": "ملخص لأهم الأحكام التي تنظّم العلاقة بين المؤجر والمستأجر.",
+      "en": "A summary of the main rules governing the relationship between landlord and tenant."
+    },
+    "content": {
+      "ar": "هذا نص تجريبي. ينبغي أن يحدد عقد الإيجار مدة العقد والأجرة وطريقة السداد وحالة العقار عند التسليم، وأن يوثّق بين الطرفين لتجنّب النزاعات لاحقاً.",
+      "en": "This is sample text. A lease should state its term, the rent, the payment method and the condition of the property at handover, and it should be documented between both parties to avoid later disputes."
+    }
+  },
+  {
+    "id": "article-1",
+    "category": "articles",
+    "year": 2024,
+    "title": {
+      "ar": "كيف تقرأ عقدك قبل التوقيع؟",
+      "en": "How to Read Your Contract Before Signing"
+    },
+    "summary": {
+      "ar": "خطوات عملية للتأكد من وضوح البنود وحماية حقوقك قبل أي توقيع.",
+      "en": "Practical steps to check that clauses are clear and your rights are protected before you sign."
+    },
+    "content": {
+      "ar": "هذا نص تجريبي. ابدأ بتحديد الأطراف والمدة والمقابل المالي، ثم راجع بنود الإنهاء والغرامات وتسوية النزاعات. وإذا لم تفهم بنداً فاطلب توضيحه كتابةً قبل التوقيع.",
+      "en": "This is sample text. Start by identifying the parties, the term and the payment, then review the termination, penalty and dispute-resolution clauses. If you do not understand a clause, ask for it to be clarified in writing before you sign."
+    }
+  },
+  {
+    "id": "article-2",
+    "category": "articles",
+    "year": 2023,
+    "title": {
+      "ar": "أهمية التوثيق في النزاعات التجارية",
+      "en": "Why Documentation Matters in Commercial Disputes"
+    },
+    "summary": {
+      "ar": "لماذا يصنع حفظ المراسلات والفواتير الفرق في أي نزاع.",
+      "en": "Why keeping correspondence and invoices can make the difference in any dispute."
+    },
+    "content": {
+      "ar": "هذا نص تجريبي. الاحتفاظ بالمراسلات والفواتير ومحاضر الاجتماعات يسهّل إثبات الاتفاقات ويقوّي موقفك عند الحاجة إلى التقاضي أو التسوية.",
+      "en": "This is sample text. Keeping correspondence, invoices and meeting minutes makes agreements easier to prove and strengthens your position if you need to litigate or settle."
+    }
+  },
+  {
+    "id": "template-1",
+    "category": "templates",
+    "year": 2024,
+    "title": {
+      "ar": "نموذج عقد عمل",
+      "en": "Employment Contract Template"
+    },
+    "summary": {
+      "ar": "نموذج أساسي قابل للتعديل يغطي الأجر والمهام ومدة العقد.",
+      "en": "A basic editable template covering pay, duties and contract term."
+    },
+    "content": {
+      "ar": "هذا نموذج تجريبي. بيانات الطرفين: ........ المسمى الوظيفي: ........ الأجر الشهري: ........ مدة العقد: ........ شروط الإنهاء: ........",
+      "en": "This is a sample template. Parties: ........ Job title: ........ Monthly salary: ........ Contract term: ........ Termination terms: ........"
+    }
+  },
+  {
+    "id": "template-2",
+    "category": "templates",
+    "year": 2023,
+    "title": {
+      "ar": "نموذج عقد إيجار سكني",
+      "en": "Residential Lease Template"
+    },
+    "summary": {
+      "ar": "نموذج يوضح مدة الإيجار والأجرة والتزامات الطرفين.",
+      "en": "A template setting out the lease term, rent and each party's obligations."
+    },
+    "content": {
+      "ar": "هذا نموذج تجريبي. المؤجر: ........ المستأجر: ........ العقار: ........ مدة الإيجار: ........ الأجرة: ........ طريقة السداد: ........",
+      "en": "This is a sample template. Landlord: ........ Tenant: ........ Property: ........ Lease term: ........ Rent: ........ Payment method: ........"
+    }
+  },
+  {
+    "id": "ruling-1",
+    "category": "rulings",
+    "year": 2022,
+    "title": {
+      "ar": "ملخص حكم في نزاع عمالي",
+      "en": "Summary of a Labor Dispute Ruling"
+    },
+    "summary": {
+      "ar": "ملخص تجريبي لحكم يتعلق بمستحقات نهاية الخدمة.",
+      "en": "A sample summary of a ruling concerning end-of-service entitlements."
+    },
+    "content": {
+      "ar": "هذا ملخص تجريبي. نظرت المحكمة في مطالبة بمستحقات نهاية الخدمة، وقضت بعد دراسة المستندات بما يتوافق مع شروط العقد المبرم بين الطرفين.",
+      "en": "This is a sample summary. The court examined a claim for end-of-service entitlements and, after reviewing the documents, ruled in line with the terms of the contract between the parties."
+    }
+  },
+  {
+    "id": "ruling-2",
+    "category": "rulings",
+    "year": 2022,
+    "title": {
+      "ar": "ملخص حكم في نزاع تجاري",
+      "en": "Summary of a Commercial Dispute Ruling"
+    },
+    "summary": {
+      "ar": "ملخص تجريبي لحكم يتعلق بالإخلال بتنفيذ عقد توريد.",
+      "en": "A sample summary of a ruling on breach of a supply contract."
+    },
+    "content": {
+      "ar": "هذا ملخص تجريبي. بحثت المحكمة في إخلال أحد الطرفين بتنفيذ عقد توريد، واستندت في حكمها إلى المراسلات والفواتير المقدّمة.",
+      "en": "This is a sample summary. The court examined one party's breach of a supply contract and based its ruling on the correspondence and invoices submitted."
+    }
+  }
+]

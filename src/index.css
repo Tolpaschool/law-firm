@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #6b6d70;
+  font-family: "Inter", "Cairo", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", "Amiri", serif;
+  color: #0e1418;
+}
+
+html[dir="rtl"] body {
+  font-family: "Cairo", "Inter", sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  font-family: "Amiri", "Playfair Display", serif;
+}
+
+::selection {
+  background: #0e1418;
+  color: #ffffff;
+}
+:focus-visible {
+  outline: 2px solid #8a8d91;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
