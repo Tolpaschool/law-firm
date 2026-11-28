@@ -32,10 +32,10 @@ export default function AdminLibraryForm() {
 
   const required = t.admin.library.required;
 
-  const onSubmit = (v) => {
+  const onSubmit = async (v) => {
     setStatus(null);
     try {
-      addLibraryItem({
+       await addLibraryItem({
         category: v.category,
         year: Number(v.year),
         title: { ar: v.titleAr, en: v.titleEn },

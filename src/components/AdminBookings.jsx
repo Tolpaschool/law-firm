@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import lawyers from "../data/lawyers.json";
 import { getBookings, updateBookingStatus } from "../lib/bookings";
 import { useLanguage } from "../hooks/useLanguage";
@@ -13,11 +13,38 @@ const badgeClass = {
 
 export default function AdminBookings() {
   const { t, lang } = useLanguage();
-  const [bookings, setBookings] = useState(getBookings);
+  const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [updateFailed, setUpdateFailed] = useState(false);
   const [filter, setFilter] = useState("all");
 
-  const changeStatus = (id, status) => {
-    setBookings(updateBookingStatus(id, status));
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadFailed(false);
+    try {
+      setBookings(await getBookings());
+    } catch {
+      setLoadFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const changeStatus = async (id, status) => {
+    setUpdateFailed(false);
+    try {
+      await updateBookingStatus(id, status);
+      setBookings((list) =>
+        list.map((b) => (b.id === id ? { ...b, status } : b))
+      );
+    } catch {
+      setUpdateFailed(true);
+    }
   };
 
   const countOf = (key) =>
@@ -30,7 +57,16 @@ export default function AdminBookings() {
 
   return (
     <div>
-      <p className="mb-6 text-sm text-muted">{t.admin.bookings.note}</p>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">{t.admin.bookings.note}</p>
+        <button
+          onClick={load}
+          disabled={loading}
+          className="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium text-ink transition hover:border-ink disabled:opacity-60"
+        >
+          {t.admin.bookings.refresh}
+        </button>
+      </div>
 
       <div className="flex flex-wrap gap-3">
         {filters.map((key) => (
@@ -49,7 +85,24 @@ export default function AdminBookings() {
         ))}
       </div>
 
-      {visible.length === 0 ? (
+      {updateFailed && (
+        <p
+          role="alert"
+          className="mt-6 rounded-2xl border border-red-600 bg-red-50 px-5 py-4 text-sm text-red-700"
+        >
+          {t.admin.bookings.updateError}
+        </p>
+      )}
+
+      {loading ? (
+        <p className="mt-10 text-center text-muted">
+          {t.admin.bookings.loading}
+        </p>
+      ) : loadFailed ? (
+        <p role="alert" className="mt-10 text-center text-red-700">
+          {t.admin.bookings.loadError}
+        </p>
+      ) : visible.length === 0 ? (
         <p className="mt-10 text-center text-muted">{t.admin.bookings.empty}</p>
       ) : (
         <div className="mt-8 space-y-4">

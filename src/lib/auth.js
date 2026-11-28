@@ -1,29 +1,25 @@
-import { config } from "../config";
+import { supabase } from "./supabase";
 
-const KEY = "law_admin_session";
-
-export function isAdminLoggedIn() {
-  try {
-    return sessionStorage.getItem(KEY) === "true";
-  } catch {
-    return false;
-  }
+export async function loginAdmin(email, password) {
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+  return !error;
 }
 
-export function loginAdmin(password) {
-  if (password !== config.adminPassword) return false;
-  try {
-    sessionStorage.setItem(KEY, "true");
-  } catch {
-    /* تجاهل الخطأ */
-  }
-  return true;
+export async function logoutAdmin() {
+  await supabase.auth.signOut();
 }
 
-export function logoutAdmin() {
-  try {
-    sessionStorage.removeItem(KEY);
-  } catch {
-    /* تجاهل الخطأ */
-  }
+export async function getSession() {
+  const { data } = await supabase.auth.getSession();
+  return data.session;
+}
+
+export function onAuthChange(callback) {
+  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    callback(session);
+  });
+  return () => data.subscription.unsubscribe();
 }

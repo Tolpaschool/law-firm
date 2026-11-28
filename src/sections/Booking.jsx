@@ -67,10 +67,38 @@ export default function Booking() {
   }, [lawyerId, date, setValue]);
 
   const canShowSlots = Boolean(
-    lawyerId && date && date >= today && isWorkingDay(date)
+    lawyerId && date && date >= today && isWorkingDay(date),
   );
-  const takenSlots = canShowSlots ? getTakenSlots(lawyerId, date) : [];
+  const [takenSlots, setTakenSlots] = useState([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsError, setSlotsError] = useState(false);
+  const [slotsVersion, setSlotsVersion] = useState(0);
 
+  useEffect(() => {
+    if (!canShowSlots) {
+      setTakenSlots([]);
+      return;
+    }
+
+    let cancelled = false;
+    setSlotsLoading(true);
+    setSlotsError(false);
+
+    getTakenSlots(lawyerId, date)
+      .then((slots) => {
+        if (!cancelled) setTakenSlots(slots);
+      })
+      .catch(() => {
+        if (!cancelled) setSlotsError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setSlotsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [lawyerId, date, canShowSlots, slotsVersion]);
   const onSubmit = async (values) => {
     setSubmitError("");
     try {
@@ -79,10 +107,11 @@ export default function Booking() {
       reset();
     } catch (error) {
       setValue("time", "");
+      if (error.message === "SLOT_TAKEN") setSlotsVersion((v) => v + 1);
       setSubmitError(
         error.message === "SLOT_TAKEN"
           ? t.booking.errors.slotTaken
-          : t.booking.errors.generic
+          : t.booking.errors.generic,
       );
     }
   };
@@ -167,33 +196,47 @@ export default function Booking() {
                 </legend>
 
                 {canShowSlots ? (
-                  <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                    {config.slots.map((slot) => {
-                      const disabled =
-                        takenSlots.includes(slot) ||
-                        (date === today && isPastSlot(slot));
+                  <>
+                    {slotsError && (
+                      <p role="alert" className="mb-3 text-sm text-red-700">
+                        {t.booking.slotsError}
+                      </p>
+                    )}
+                    {slotsLoading && (
+                      <p className="mb-3 text-sm text-muted">
+                        {t.booking.slotsLoading}
+                      </p>
+                    )}
 
-                      return (
-                        <label key={slot} className="relative">
-                          <input
-                            type="radio"
-                            value={slot}
-                            disabled={disabled}
-                            className="peer sr-only"
-                            {...register("time", {
-                              required: t.booking.errors.time,
-                            })}
-                          />
-                          <span
-                            dir="ltr"
-                            className="block cursor-pointer rounded-2xl border border-line bg-white py-3 text-center text-sm text-ink transition hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-disabled:cursor-not-allowed peer-disabled:bg-surface peer-disabled:text-muted peer-disabled:line-through"
-                          >
-                            {slot}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
+                    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                      {config.slots.map((slot) => {
+                        const disabled =
+                          slotsLoading ||
+                          takenSlots.includes(slot) ||
+                          (date === today && isPastSlot(slot));
+
+                        return (
+                          <label key={slot} className="relative">
+                            <input
+                              type="radio"
+                              value={slot}
+                              disabled={disabled}
+                              className="peer sr-only"
+                              {...register("time", {
+                                required: t.booking.errors.time,
+                              })}
+                            />
+                            <span
+                              dir="ltr"
+                              className="block cursor-pointer rounded-2xl border border-line bg-white py-3 text-center text-sm text-ink transition hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-disabled:cursor-not-allowed peer-disabled:bg-surface peer-disabled:text-muted peer-disabled:line-through"
+                            >
+                              {slot}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </>
                 ) : (
                   <p className="text-sm text-muted">{t.booking.slotsHint}</p>
                 )}
@@ -218,7 +261,10 @@ export default function Booking() {
                 />
               </Field>
 
-              <Field label={t.booking.fields.phone} error={errors.phone?.message}>
+              <Field
+                label={t.booking.fields.phone}
+                error={errors.phone?.message}
+              >
                 <input
                   type="tel"
                   dir="ltr"

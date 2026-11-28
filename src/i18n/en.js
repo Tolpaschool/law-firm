@@ -1,6 +1,6 @@
 const en = {
   siteName: "Al-Adala Platform",
-    skip: "Skip to content",
+  skip: "Skip to content",
   meta: {
     title: "Al-Adala Platform | Legal Consultations & Legal Library",
     description:
@@ -14,11 +14,15 @@ const en = {
     lawyers: "For Lawyers",
     contact: "Contact",
     booking: "Book a Consultation",
+    slotsLoading: "Loading available times...",
+    slotsError:
+      "Could not load available times. Refresh the page and try again.",
     menu: "Menu",
   },
   hero: {
     title: "We protect your rights with expertise and trust",
-    subtitle: "Clear legal consultations, and tools that help lawyers get their work done efficiently.",
+    subtitle:
+      "Clear legal consultations, and tools that help lawyers get their work done efficiently.",
     bookBtn: "Book a Consultation",
     libraryBtn: "Explore the Legal Library",
     sceneAlt: "An open law book and the scales of justice",
@@ -48,12 +52,17 @@ const en = {
       },
     ],
   },
-    about: {
+  about: {
     eyebrow: "About",
     title: "Your trusted legal partner",
     text: "Al-Adala brings legal and technical expertise together, giving clients clear, reliable consultations and lawyers the tools to save time and stay organized.",
-    mission: "Our mission is to make access to justice easier, clearer and faster for everyone who needs it.",
-    values: ["Full confidentiality", "Clarity at every step", "Speed in delivery"],
+    mission:
+      "Our mission is to make access to justice easier, clearer and faster for everyone who needs it.",
+    values: [
+      "Full confidentiality",
+      "Clarity at every step",
+      "Speed in delivery",
+    ],
     imageAlt: "A law office",
   },
   services: {
@@ -78,7 +87,7 @@ const en = {
       },
     ],
   },
-    library: {
+  library: {
     title: "Legal Library",
     text: "Laws, articles, contract templates and court rulings, all in one place with fast search.",
     searchPlaceholder: "Search the library...",
@@ -96,7 +105,7 @@ const en = {
     download: "Download",
     close: "Close",
   },
-    booking: {
+  booking: {
     title: "Book Your Consultation",
     text: "Choose the consultation type, lawyer and time that suit you, and we will confirm your booking on WhatsApp.",
     fields: {
@@ -148,7 +157,7 @@ const en = {
       another: "Book another appointment",
     },
   },
-    lawyers: {
+  lawyers: {
     eyebrow: "For Lawyers",
     title: "Tools that save your time and organize your work",
     text: "A digital workspace that brings your cases, client appointments and documents together, so you can focus on what matters: serving your clients.",
@@ -187,7 +196,8 @@ const en = {
     emailLabel: "Email",
   },
   footer: {
-    about: "A legal platform that brings consultations, a legal library and lawyer tools together in one place.",
+    about:
+      "A legal platform that brings consultations, a legal library and lawyer tools together in one place.",
     links: "Quick Links",
     follow: "Follow Us",
     rights: "All rights reserved",
@@ -198,17 +208,18 @@ const en = {
     label: "Chat on WhatsApp",
     hello: "Hello, I need a legal consultation.",
   },
-    admin: {
+  admin: {
     loginTitle: "Lawyer Login",
     loginText: "Enter the password to access the dashboard.",
     password: "Password",
+    email: "Email",
     login: "Log in",
-    wrong: "Incorrect password",
-    demoNote: "Demo version: protection here is browser-level only.",
+    wrong: "Incorrect email or password",
+    demoNote: "Access is for authorized lawyers only.",
     logout: "Log out",
     back: "Back to site",
     title: "Dashboard",
-    tabs: { bookings: "Bookings", library: "Library" },
+    tabs: { bookings: "Bookings", library: "Library" , cases :"cases" , hearings : "hearings"},
     bookings: {
       empty: "No bookings in this category.",
       filters: {
@@ -219,7 +230,11 @@ const en = {
       },
       confirm: "Confirm",
       cancel: "Cancel booking",
-      note: "Bookings shown are only those saved in this browser (demo version).",
+      note: "All bookings received from the site, newest first.",
+      loading: "Loading bookings...",
+      loadError: "Could not load bookings. Please try again.",
+      updateError: "Could not update the booking. Please try again.",
+      refresh: "Refresh",
     },
     library: {
       formTitle: "Add a new item",
@@ -237,6 +252,61 @@ const en = {
       error: "Could not save the item. Please try again.",
       required: "This field is required",
       yearError: "Enter a valid year",
+    },
+        cases: {
+      formTitle: "Add a case",
+      number: "Case number",
+      client: "Client name",
+      court: "Court",
+      lawyer: "Assigned lawyer",
+      lawyerNone: "Not assigned",
+      notes: "Notes",
+      submit: "Add case",
+      saving: "Saving...",
+      required: "This field is required",
+      listTitle: "Cases",
+      loading: "Loading...",
+      empty: "No cases yet.",
+      loadError: "Could not load cases. Please try again.",
+      saveError: "Could not save. Please try again.",
+      delete: "Delete",
+      deleteConfirm: "This will delete the case and all its hearings. Are you sure?",
+      status: { open: "Open", pending: "Pending", closed: "Closed" },
+    },
+    hearings: {
+      formTitle: "Add a hearing",
+      case: "Case",
+      caseChoose: "Choose a case",
+      date: "Hearing date",
+      time: "Time (optional)",
+      notes: "Notes",
+      submit: "Add hearing",
+      saving: "Saving...",
+      required: "This field is required",
+      noCases: "Add a case first from the Cases tab.",
+      prev: "Previous month",
+      next: "Next month",
+      loading: "Loading...",
+      empty: "No hearings this month.",
+      loadError: "Could not load hearings. Please try again.",
+      saveError: "Could not save. Please try again.",
+      delete: "Delete",
+      deleteConfirm: "Delete this hearing?",
+      columns: {
+        date: "Date",
+        time: "Time",
+        case: "Case",
+        client: "Client",
+        court: "Court",
+        notes: "Notes",
+      },
+    },
+    upcoming: {
+      title: "Hearings in the next 7 days",
+      reminder: "You have a hearing on {date} in case no. {number} ({client})",
+      today: "Today",
+      tomorrow: "Tomorrow",
+      other: "In {n} days",
     },
   },
   langButton: "العربية",

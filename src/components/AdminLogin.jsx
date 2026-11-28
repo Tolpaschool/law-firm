@@ -5,18 +5,22 @@ import { loginAdmin } from "../lib/auth";
 import { inputClass } from "../lib/styles";
 import { useLanguage } from "../hooks/useLanguage";
 
-export default function AdminLogin({ onSuccess }) {
+export default function AdminLogin() {
   const { t } = useLanguage();
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (loginAdmin(password)) {
-      onSuccess();
-    } else {
-      setError(true);
-    }
+    setLoading(true);
+    setError(false);
+
+    const ok = await loginAdmin(email.trim(), password);
+
+    setLoading(false);
+    if (!ok) setError(true);
   };
 
   return (
@@ -38,16 +42,30 @@ export default function AdminLogin({ onSuccess }) {
 
           <label className="mt-8 block">
             <span className="mb-2 block text-sm font-medium text-ink">
+              {t.admin.email}
+            </span>
+            <input
+              type="email"
+              dir="ltr"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="username"
+              required
+              className={inputClass}
+            />
+          </label>
+
+          <label className="mt-5 block">
+            <span className="mb-2 block text-sm font-medium text-ink">
               {t.admin.password}
             </span>
             <input
               type="password"
+              dir="ltr"
               value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-                setError(false);
-              }}
+              onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
+              required
               aria-invalid={error ? "true" : "false"}
               className={inputClass}
             />
@@ -61,7 +79,8 @@ export default function AdminLogin({ onSuccess }) {
 
           <button
             type="submit"
-            className="mt-8 w-full rounded-full bg-ink px-8 py-3.5 font-medium text-white transition hover:bg-black"
+            disabled={loading}
+            className="mt-8 w-full rounded-full bg-ink px-8 py-3.5 font-medium text-white transition hover:bg-black disabled:opacity-60"
           >
             {t.admin.login}
           </button>

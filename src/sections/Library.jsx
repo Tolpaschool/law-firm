@@ -1,17 +1,34 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Download, Search } from "lucide-react";
 import Reveal from "../components/Reveal";
 import SectionTitle from "../components/SectionTitle";
 import LibraryModal from "../components/LibraryModal";
-import { downloadItem, getLibraryItems, normalize } from "../lib/library";
+import {
+  baseItems,
+  downloadItem,
+  getCustomItems,
+  normalize,
+} from "../lib/library";
 import { useLanguage } from "../hooks/useLanguage";
 
 const categories = ["all", "laws", "articles", "templates", "rulings"];
 
 export default function Library() {
   const { t, lang } = useLanguage();
-  const [items] = useState(getLibraryItems);
+  const [items, setItems] = useState(baseItems);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getCustomItems().then((custom) => {
+      if (!cancelled) setItems([...custom, ...baseItems]);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [selected, setSelected] = useState(null);
@@ -120,7 +137,11 @@ export default function Library() {
 
       <AnimatePresence>
         {selected && (
-          <LibraryModal key={selected.id} item={selected} onClose={closeModal} />
+          <LibraryModal
+            key={selected.id}
+            item={selected}
+            onClose={closeModal}
+          />
         )}
       </AnimatePresence>
     </section>

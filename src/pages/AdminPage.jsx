@@ -1,18 +1,26 @@
-import { useEffect, useState } from "react";import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import AdminBookings from "../components/AdminBookings";
+import AdminCases from "../components/AdminCases";
+import AdminHearings from "../components/AdminHearings";
 import AdminLibraryForm from "../components/AdminLibraryForm";
 import AdminLogin from "../components/AdminLogin";
 import LanguageToggle from "../components/LanguageToggle";
-import { isAdminLoggedIn, logoutAdmin } from "../lib/auth";
+import UpcomingHearings from "../components/UpcomingHearings";
+import { getSession, logoutAdmin, onAuthChange } from "../lib/auth";
 import { useLanguage } from "../hooks/useLanguage";
 
-const tabs = ["bookings", "library"];
+const tabs = ["bookings", "cases", "hearings", "library"];
 
 export default function AdminPage() {
   const { t } = useLanguage();
-  const [authed, setAuthed] = useState(isAdminLoggedIn);
+  const [session, setSession] = useState(undefined);
   const [tab, setTab] = useState("bookings");
-    useEffect(() => {
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const bumpRefresh = () => setRefreshKey((key) => key + 1);
+
+  useEffect(() => {
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex, nofollow";
@@ -21,14 +29,27 @@ export default function AdminPage() {
     return () => document.head.removeChild(meta);
   }, []);
 
-  if (!authed) {
-    return <AdminLogin onSuccess={() => setAuthed(true)} />;
-  }
+  useEffect(() => {
+    let active = true;
 
-  const handleLogout = () => {
-    logoutAdmin();
-    setAuthed(false);
-  };
+    getSession()
+      .then((s) => {
+        if (active) setSession(s);
+      })
+      .catch(() => {
+        if (active) setSession(null);
+      });
+
+    const unsubscribe = onAuthChange(setSession);
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  if (session === undefined) return null;
+  if (!session) return <AdminLogin />;
 
   return (
     <div className="min-h-screen bg-surface">
@@ -47,7 +68,7 @@ export default function AdminPage() {
             </Link>
             <LanguageToggle />
             <button
-              onClick={handleLogout}
+              onClick={logoutAdmin}
               className="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white transition hover:bg-black"
             >
               {t.admin.logout}
@@ -57,7 +78,9 @@ export default function AdminPage() {
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-12">
-        <div className="mb-10 flex gap-3" role="tablist">
+        <UpcomingHearings refreshKey={refreshKey} />
+
+        <div className="mb-10 flex flex-wrap gap-3" role="tablist">
           {tabs.map((key) => (
             <button
               key={key}
@@ -75,7 +98,10 @@ export default function AdminPage() {
           ))}
         </div>
 
-        {tab === "bookings" ? <AdminBookings /> : <AdminLibraryForm />}
+        {tab === "bookings" && <AdminBookings />}
+        {tab === "cases" && <AdminCases onChange={bumpRefresh} />}
+        {tab === "hearings" && <AdminHearings onChange={bumpRefresh} />}
+        {tab === "library" && <AdminLibraryForm />}
       </main>
     </div>
   );

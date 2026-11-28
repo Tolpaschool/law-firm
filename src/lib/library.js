@@ -1,6 +1,7 @@
 import data from "../data/library.json";
+import { supabase } from "./supabase";
 
-const STORAGE_KEY = "law_library_custom";
+export const baseItems = data;
 
 export function normalize(text = "") {
   return text
@@ -11,30 +12,19 @@ export function normalize(text = "") {
     .replace(/ة/g, "ه");
 }
 
-export function getCustomItems() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
+export async function getCustomItems() {
+  const { data: rows, error } = await supabase
+    .from("library_items")
+    .select("id, category, year, title, summary, content")
+    .order("created_at", { ascending: false });
+
+  if (error) return [];
+  return rows ?? [];
 }
 
-export function getLibraryItems() {
-  return [...getCustomItems(), ...data];
-}
-
-export function addLibraryItem(item) {
-  const newItem = { ...item, id: `custom-${Date.now()}` };
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([newItem, ...getCustomItems()])
-    );
-  } catch {
-    throw new Error("STORAGE_FAILED");
-  }
-  return newItem;
+export async function addLibraryItem(item) {
+  const { error } = await supabase.from("library_items").insert(item);
+  if (error) throw new Error("SAVE_FAILED");
 }
 
 export function downloadItem(item, lang) {
