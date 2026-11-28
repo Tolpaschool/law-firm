@@ -1,13 +1,10 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const supabaseUrl =
+  import.meta.env.VITE_SUPABASE_URL || 'https://uslotywyzyxqnbwtqqoc.supabase.co';
 
-if (!url || !key) {
-  console.error("Supabase env variables are missing. Check your .env file.");
-}
+const supabaseKey =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  'sb_publishable_BWUTIP3Yq6r1uCswc6hXuQ_Om2E2DDF';
 
-export const supabase = createClient(
-  url || "http://localhost:54321",
-  key || "missing-key"
-);
+export const supabase = createClient(supabaseUrl, supabaseKey);
