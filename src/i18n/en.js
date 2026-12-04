@@ -309,6 +309,11 @@ const en = {
       other: "In {n} days",
     },
   },
+    team: {
+    title: "Our Legal Team",
+    text: "Specialist lawyers who follow your case themselves. Choose the one who fits your need and book with them directly.",
+    bookWith: "Book with",
+  },
   langButton: "العربية",
 };
 

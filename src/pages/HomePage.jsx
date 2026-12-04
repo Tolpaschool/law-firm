@@ -9,6 +9,7 @@ import Booking from "../sections/Booking";
 import Lawyers from "../sections/Lawyers";
 import Contact from "../sections/Contact";
 import { useLanguage } from "../hooks/useLanguage";
+import Team from "../sections/Team";
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -27,6 +28,7 @@ export default function HomePage() {
         <Hero />
         <About />
         <Services />
+        <Team />
         <Library />
         <Booking />
         <Lawyers />

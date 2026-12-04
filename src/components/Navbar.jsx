@@ -6,6 +6,7 @@ import { useLanguage } from "../hooks/useLanguage";
 const links = [
   { key: "about", href: "#about" },
   { key: "services", href: "#services" },
+    { key: "team", href: "#team" },
   { key: "library", href: "#library" },
   { key: "lawyers", href: "#lawyers" },
   { key: "contact", href: "#contact" },

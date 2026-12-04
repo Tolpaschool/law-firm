@@ -65,7 +65,14 @@ export default function Booking() {
   useEffect(() => {
     setValue("time", "");
   }, [lawyerId, date, setValue]);
+    useEffect(() => {
+    const onSelectLawyer = (event) => {
+      setValue("lawyerId", event.detail, { shouldValidate: true });
+    };
 
+    window.addEventListener("select-lawyer", onSelectLawyer);
+    return () => window.removeEventListener("select-lawyer", onSelectLawyer);
+  }, [setValue]);
   const canShowSlots = Boolean(
     lawyerId && date && date >= today && isWorkingDay(date),
   );

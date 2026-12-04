@@ -1,17 +1,44 @@
 [
   {
     "id": "lawyer-1",
-    "name": { "ar": "أ. خالد العتيبي", "en": "Khaled Al-Otaibi" },
-    "specialty": { "ar": "قضايا تجارية وعقود", "en": "Commercial & contracts" }
+    "name": { "ar": "محمد طلبه", "en": "Mohamed Tolpa" },
+    "specialty": { "ar": "قضايا تجارية وعقود", "en": "Commercial & contracts" },
+    "experience": {
+      "ar": "أكثر من 12 عاماً من الخبرة",
+      "en": "12+ years of experience"
+    },
+    "bio": {
+      "ar": "نص تجريبي: يتابع النزاعات التجارية وصياغة العقود ومراجعتها، ويحرص على تبسيط الإجراءات للعميل.",
+      "en": "Sample text: handles commercial disputes and the drafting and review of contracts, and keeps the process simple for the client."
+    },
+    "photo": "/images/lawyers/lawyer-1.jpg"
   },
   {
     "id": "lawyer-2",
     "name": { "ar": "أ. سارة الحربي", "en": "Sara Al-Harbi" },
-    "specialty": { "ar": "الأحوال الشخصية", "en": "Personal status" }
+    "specialty": { "ar": "الأحوال الشخصية", "en": "Personal status" },
+    "experience": {
+      "ar": "أكثر من 9 أعوام من الخبرة",
+      "en": "9+ years of experience"
+    },
+    "bio": {
+      "ar": "نص تجريبي: متخصصة في قضايا الأسرة والميراث والوصايا، وتتعامل مع كل ملف بسرية واحترام.",
+      "en": "Sample text: specializes in family, inheritance and wills matters, and treats every file with confidentiality and respect."
+    },
+    "photo": "/images/lawyers/lawyer-2.jpg"
   },
   {
     "id": "lawyer-3",
     "name": { "ar": "أ. عمر الشهري", "en": "Omar Al-Shehri" },
-    "specialty": { "ar": "قضايا عمالية وعقارية", "en": "Labor & real estate" }
+    "specialty": { "ar": "قضايا عمالية وعقارية", "en": "Labor & real estate" },
+    "experience": {
+      "ar": "أكثر من 8 أعوام من الخبرة",
+      "en": "8+ years of experience"
+    },
+    "bio": {
+      "ar": "نص تجريبي: يمثّل العملاء في النزاعات العمالية وقضايا الملكية والإيجار بمتابعة دقيقة.",
+      "en": "Sample text: represents clients in labor disputes and property and lease matters with careful follow-up."
+    },
+    "photo": "/images/lawyers/lawyer-3.jpg"
   }
 ]
